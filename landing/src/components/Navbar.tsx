@@ -16,7 +16,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { BrandMark, ctaPrimary, ctaPrimaryInk } from "./ui/primitives";
-import { portalHref } from "../lib/links";
+import { demoHref } from "../lib/links";
 import { checkHealth } from "../lib/liveApi";
 
 type Link = { title: string; description: string; href: string; icon: LucideIcon };
@@ -209,8 +209,8 @@ export function Navbar() {
                 {health === "live" ? "Service healthy" : "Service unavailable"}
               </span>
             </a>
-            <a href={portalHref("/login")} className="text-sm font-medium text-white hover:text-[#F07A26]">Sign in</a>
-            <a href={portalHref("/register")} className={ctaPrimary}>Create free account</a>
+            <a href={demoHref("/login")} className="text-sm font-medium text-white hover:text-[#F07A26]">Demo sign in</a>
+            <a href={demoHref("/register")} className={ctaPrimary}>Try demo signup</a>
           </div>
 
           <button
@@ -298,8 +298,8 @@ export function Navbar() {
             ))}
             <a href="/pricing.html" onClick={() => setMobileOpen(false)} className="block py-3.5 text-sm font-medium text-white">Pricing</a>
             <div className="mt-4 grid gap-2">
-              <a href={portalHref("/login")} className="rounded-lg border border-[#1E2838] px-5 py-3 text-center text-sm font-semibold text-white">Sign in</a>
-              <a href={portalHref("/register")} className={`${ctaPrimaryInk} text-center`}>Create free account</a>
+              <a href={demoHref("/login")} className="rounded-lg border border-[#1E2838] px-5 py-3 text-center text-sm font-semibold text-white">Demo sign in</a>
+              <a href={demoHref("/register")} className={`${ctaPrimaryInk} text-center`}>Try demo signup</a>
             </div>
           </motion.div>
         ) : null}

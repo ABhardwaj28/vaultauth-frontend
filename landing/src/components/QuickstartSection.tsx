@@ -5,7 +5,7 @@ import { frameworks } from "./CodeSnippetDock";
 import { ctaPrimaryInk, ctaSecondary } from "./ui/primitives";
 import { copyText } from "../lib/clipboard";
 import { API_ORIGIN, useLiveHealth } from "../lib/liveApi";
-import { DOCS_LINK, portalHref } from "../lib/links";
+import { DOCS_LINK, demoHref } from "../lib/links";
 
 type CopyKey = "code" | "install" | "discovery";
 
@@ -112,7 +112,7 @@ export function QuickstartSection() {
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <a href={DOCS_LINK} target="_blank" rel="noreferrer" className={ctaPrimaryInk}>See documentation</a>
-            <a href={portalHref("/register")} className={ctaSecondary}>Create free account</a>
+            <a href={demoHref("/register")} className={ctaSecondary}>Try the demo</a>
           </div>
         </div>
       </div>

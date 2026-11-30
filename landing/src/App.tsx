@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { Navbar } from "./components/Navbar";
@@ -15,10 +15,16 @@ import { PricingSection } from "./components/PricingSection";
 import { FaqSection } from "./components/FaqSection";
 import { CtaBanner } from "./components/CtaBanner";
 import { Footer } from "./components/Footer";
+import { DemoPortal } from "./components/DemoPortal";
+
+type DemoMode = "login" | "register";
 
 export default function App() {
   const reduceMotion = useReducedMotion();
   const [showTop, setShowTop] = useState(false);
+  const [demo, setDemo] = useState<DemoMode | null>(null);
+  const savedScroll = useRef(0);
+  const demoOpen = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 900);
@@ -26,6 +32,39 @@ export default function App() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Auth CTAs set a demo hash; no navigation to the live portal happens.
+  useEffect(() => {
+    const syncDemo = () => {
+      const hash = window.location.hash;
+      setDemo(hash === "#demo-login" ? "login" : hash === "#demo-register" ? "register" : null);
+    };
+    syncDemo();
+    window.addEventListener("hashchange", syncDemo);
+    return () => window.removeEventListener("hashchange", syncDemo);
+  }, []);
+
+  useEffect(() => {
+    if (demo) {
+      if (!demoOpen.current) {
+        savedScroll.current = window.scrollY;
+        demoOpen.current = true;
+      }
+      document.body.style.overflow = "hidden";
+    } else {
+      demoOpen.current = false;
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [demo]);
+
+  const exitDemo = () => {
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    setDemo(null);
+    window.scrollTo({ top: savedScroll.current, behavior: "instant" });
+  };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -84,6 +123,10 @@ export default function App() {
             <ArrowUp className="h-4 w-4" />
           </motion.button>
         ) : null}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {demo ? <DemoPortal key={demo} mode={demo} onExit={exitDemo} /> : null}
       </AnimatePresence>
       </div>
     </div>
