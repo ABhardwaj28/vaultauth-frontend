@@ -1,22 +1,17 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { fileURLToPath, URL } from "node:url";
+import path from "path";
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
-      // The landing page lives in its own app folder but is served from "/" by this app.
-      "@landing": fileURLToPath(new URL("./landing/src", import.meta.url)),
+      "@": path.resolve(__dirname, "./src"),
     },
   },
   server: {
-    port: 3000,
-    host: true,
+    port: 3001,
     proxy: {
-      // Used by the landing page's live API checks (same origin in dev).
       "/va-api": {
         target: "https://api.vaultauth.proplays2312.eu.org",
         changeOrigin: true,

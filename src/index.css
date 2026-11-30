@@ -2,114 +2,113 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  /* Enterprise Light Theme — mapped to Cloudflare Dashboard's light tokens.
-     Near-neutral canvas, white controls, hairline borders and a soft orange
-     scale. Hierarchy comes from contrast and rules, not shadows. */
-  :root {
-    --background: 210 20% 98%; /* #F9FAFB — cool-neutral canvas (cf gray-50) */
-    --foreground: 0 0% 19%; /* #313131 — cf gray-1 */
+/* ── Blend solid panel colors into the ambient canvas ─────────────────── */
+[class*="bg-[#0E1420]"]:not([class*="bg-[#0E1420]/"]),
+[class*="bg-[#0e1420]"]:not([class*="bg-[#0e1420]/"]) { background-color: rgba(14, 20, 32, 0.9); }
+[class*="bg-[#080C14]"]:not([class*="bg-[#080C14]/"]),
+[class*="bg-[#080c14]"]:not([class*="bg-[#080c14]/"]) { background-color: rgba(8, 12, 20, 0.82); }
+[class*="bg-[#0a0f18]"] { background-color: rgba(10, 15, 24, 0.92); }
+[class*="bg-[#060a11]"] { background-color: rgba(6, 10, 17, 0.88); }
+[class*="bg-[#0b111c]"]:not([class*="bg-[#0b111c]/"]) { background-color: rgba(11, 17, 28, 0.95); }
+[class*="bg-[#121a28]"] { background-color: rgba(18, 26, 40, 0.94); }
+[class*="bg-[#060910]"] { background-color: rgba(6, 9, 16, 0.97); }
+[class*="border-[#1E2838]"] { border-color: rgba(148, 163, 184, 0.3); }
+[class*="text-[#94A3B8]"]:not([class*="placeholder:"]) { color: #a8b5c7; }
+[class*="text-slate-500"], [class*="text-slate-600"] { color: #a8b5c7; }
 
-    --card: 0 0% 100%; /* #FFFFFF — kumo base/control */
-    --card-foreground: 0 0% 19%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 19%;
-
-    /* Cloudflare orange scale: 4 = #8D4406 ink, 5 = #C05D08 fill */
-    --primary: 26 93% 37%; /* #B75708 */
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 17% 97%; /* #F6F7F8 — kumo recessed */
-    --secondary-foreground: 0 0% 19%;
-
-    --muted: 210 17% 97%;
-    --muted-foreground: 0 0% 46%; /* #767676 — cf newGray-5 */
-
-    --accent: 28 92% 95%; /* #FEF1E6 — cf orange-9 tint */
-    --accent-foreground: 28 92% 29%; /* #8D4406 — cf orange-4 */
-
-    --destructive: 4 97% 36%; /* #B20F03 — cf red-4 */
-    --destructive-foreground: 0 0% 100%;
-
-    --success: 152 65% 33%; /* #1D7A4D — cf newGreen-5, darkened for text */
-    --success-foreground: 0 0% 100%;
-    --warning: 34 82% 35%; /* #A46910 — cf gold-5, darkened for text */
-    --warning-foreground: 0 0% 100%;
-
-    --border: 220 13% 91%; /* #E5E7EB — kumo hairline, faint cool cast */
-    --input: 0 0% 46%; /* #767676 — crisp control outline */
-    --ring: 26 93% 37%;
-
-    --radius: 0.5rem; /* 8px modern luxury precision radius */
-  }
-
-  /* Zero Trust Dark Theme */
-  .dark {
-    /* Deep carbon obsidian slate canvas */
-    --background: 228 16% 7%; /* #0F1015 */
-    --foreground: 220 14% 96%; /* #F3F4F6 */
-
-    /* Elevated slate card surfaces */
-    --card: 228 14% 11%; /* #171821 */
-    --card-foreground: 220 14% 96%;
-
-    --popover: 228 14% 11%;
-    --popover-foreground: 220 14% 96%;
-
-    /* Safety Amber / Orange (#F07A26) - Preserved in Dark Mode */
-    --primary: 25 87% 55%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 228 14% 15%; /* #21232F */
-    --secondary-foreground: 220 14% 96%;
-
-    --muted: 228 14% 13%; /* #1C1D27 */
-    --muted-foreground: 215 20% 65%; /* #94A3B8 */
-
-    --accent: 228 14% 15%;
-    --accent-foreground: 220 14% 96%;
-
-    --destructive: 0 72% 51%; /* #DC2626 */
-    --destructive-foreground: 0 0% 100%;
-
-    --success: 145 63% 44%; /* #2AAB62 */
-    --success-foreground: 0 0% 100%;
-    --warning: 38 92% 55%; /* #F0A623 */
-    --warning-foreground: 0 0% 100%;
-
-    /* Crisp 1px hairline slate border */
-    --border: 228 12% 18%; /* #272A38 */
-    --input: 228 12% 18%; /* #272A38 */
-    --ring: 25 87% 55%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground antialiased font-sans transition-colors duration-150;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
-}
-
-/* Universal square corners — the same boxy system used by the landing page.
-   Applies to the identity portal only; the landing has its own scoped copy. */
-[class*="rounded"] {
+/* Universal square corners — boxy system across the whole landing page */
+.landing-root [class*="rounded-lg"],
+.landing-root [class*="rounded-xl"],
+.landing-root [class*="rounded-2xl"],
+.landing-root [class*="rounded-md"],
+.landing-root [class*="rounded-full"],
+.landing-root [class*="rounded-[10px]"],
+.landing-root [class*="rounded-[36px]"],
+.landing-root [class*="rounded-t-"],
+.landing-root [class*="rounded-b-"],
+.landing-root [class*="rounded-l-"],
+.landing-root [class*="rounded-r-"] {
   border-radius: 0 !important;
 }
 
-/* Precision scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* Explicit dark ink only on controls that opt in — never inherited by the header */
+.va-amber-ink { color: #1b1206 !important; }
+
+/* Clearer translucent controls */
+[class*="bg-white/[0.02]"], [class*="bg-white/[0.03]"] { background-color: rgba(255, 255, 255, 0.08); }
+
+/* ── VaultAuth design tokens ───────────────────────────────────────────── */
+:root {
+  --obsidian: #080c14;
+  --surface: #0e1420;
+  --border: #1e2838;
+  --signal: #f6821f;
+  --verified: #10b981;
+  --ink: #ffffff;
+  --muted: #94a3b8;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--obsidian);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
-  border-radius: 0;
+
+::selection { background: rgba(240,122,38, 0.3); color: #fff; }
+
+.font-mono { font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace; }
+
+.va-container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+@media (min-width: 640px) { .va-container { padding-inline: 32px; } }
+
+.va-grid {
+  background-image: linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+.va-mask-x {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+@keyframes va-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.va-marquee {
+  animation: va-marquee 40s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@keyframes va-pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+.va-pulse { animation: va-pulse 2s ease-in-out infinite; }
+
+@keyframes va-scan { 0% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
+.va-scan { animation: va-scan 3s ease-in-out infinite; }
+
+/* Thin, dark scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--obsidian); }
+::-webkit-scrollbar-thumb { background: #243044; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--signal); }
+
+/* Focus visibility */
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .va-marquee, .va-pulse, .va-scan { animation: none; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

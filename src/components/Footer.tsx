@@ -1,6 +1,6 @@
 import { Activity } from "lucide-react";
 import { BrandMark } from "./ui/primitives";
-import { portalHref } from "../lib/links";
+import { demoHref } from "../lib/links";
 import { API_ORIGIN } from "../lib/liveApi";
 
 const columns = [
@@ -41,7 +41,7 @@ const columns = [
       { label: "Comparison", href: "#compare" },
       { label: "Plans & capacity", href: "#pricing" },
       { label: "Technical FAQs", href: "#faq" },
-      { label: "Identity portal", href: portalHref("/login") },
+      { label: "Portal demo", href: demoHref("/login") },
     ],
   },
 ];

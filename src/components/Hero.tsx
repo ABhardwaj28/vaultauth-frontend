@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { Braces, Check, KeyRound, RefreshCw, ShieldCheck } from "lucide-react";
 import { ctaPrimaryInk, ctaSecondary } from "./ui/primitives";
 import { API_ORIGIN as API, getKeyInfo, useLiveHealth } from "../lib/liveApi";
-import { DOCS_LINK, portalHref } from "../lib/links";
+import { DOCS_LINK, demoHref } from "../lib/links";
 type Tab = "token" | "pkce";
 
 const samplePayload = {
@@ -112,7 +112,7 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href={portalHref("/register")} className={ctaPrimaryInk}>Create free account</a>
+            <a href={demoHref("/register")} className={ctaPrimaryInk}>Try the demo</a>
             <a href={DOCS_LINK} target="_blank" rel="noreferrer" className={ctaSecondary}>See documentation</a>
           </div>
 

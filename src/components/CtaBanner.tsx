@@ -1,22 +1,22 @@
 import { Database, FileCode2, KeyRound } from "lucide-react";
 import { Reveal, ctaPrimaryInk, ctaSecondary } from "./ui/primitives";
-import { DOCS_LINK, portalHref } from "../lib/links";
+import { DOCS_LINK, demoHref } from "../lib/links";
 
 const actions = [
   {
     icon: KeyRound,
-    title: "Create an account",
-    body: "Register, verify your email, and sign in with password plus OTP.",
-    href: portalHref("/register"),
-    label: "Open registration",
+    title: "Try demo signup",
+    body: "Walk through registration, email verification, and OTP with sample data.",
+    href: demoHref("/register"),
+    label: "Open demo signup",
     primary: true,
   },
   {
     icon: Database,
-    title: "Launch the portal",
-    body: "Inspect sessions, OAuth clients, and the audit trail from the dashboard.",
-    href: portalHref("/login"),
-    label: "Open sign in",
+    title: "Explore the portal demo",
+    body: "Explore sample sessions, OAuth clients, and the workspace without an account.",
+    href: demoHref("/login"),
+    label: "Open demo sign in",
     primary: false,
   },
   {
@@ -46,7 +46,7 @@ export function CtaBanner() {
                 Real endpoints, real algorithms, real revocation. Start with the identity portal.
               </p>
               <div className="mt-9 flex flex-wrap justify-center gap-3">
-                <a href={portalHref("/register")} className={ctaPrimaryInk}>Create free account</a>
+                <a href={demoHref("/register")} className={ctaPrimaryInk}>Try the demo</a>
                 <a href="#developers" className={ctaSecondary}>Explore the protocol</a>
               </div>
             </div>
