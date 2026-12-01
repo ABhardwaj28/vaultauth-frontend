@@ -11,3 +11,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Demo-day deck lives in its own repository (vaultauth-demo-day)
+presentation/
