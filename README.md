@@ -21,6 +21,21 @@ Modern, high-converting enterprise identity & access landing page built for mode
 - **Icons**: Lucide React
 - **Runtime & Package Manager**: Bun
 
+## 🎤 Demo day presentation
+
+The deck lives in its own repo at `presentation/` so it can be shared independently of the site.
+
+- `presentation/demo-day.html` — a self-contained 13-slide HTML deck. Open it in a browser and use `←` / `→` to navigate, `O` for the slide overview, `F` for fullscreen. Fonts are embedded, so it works offline.
+- `presentation/demo-day.pdf` — the same 13 slides exported for proofreading and handout printing (16:9 pages).
+
+Regenerate the PDF after editing the deck with:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf="$PWD/presentation/demo-day.pdf" "file://$PWD/presentation/demo-day.html"
+```
+
 ## ⚡ Quickstart
 
 ```bash
