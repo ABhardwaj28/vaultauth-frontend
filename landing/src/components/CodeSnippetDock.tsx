@@ -163,7 +163,7 @@ session.start()`,
   -d '{
     "grant_type": "authorization_code",
     "client_id": "your_client_id",
-    "redirect_uri": "http://localhost:3000/callback",
+    "redirect_uri": "https://app.example.com/callback",
     "code": "authorization_code_from_authorize",
     "code_verifier": "original_high_entropy_verifier"
   }'`,

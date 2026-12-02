@@ -216,7 +216,7 @@ export function InteractiveShowcase() {
   ];
 
   const clientName = stage >= 1 ? "Analytics Dashboard" : "";
-  const redirectUri = stage >= 2 ? "http://localhost:3000/callback" : "";
+  const redirectUri = stage >= 2 ? "https://app.example.com/callback" : "";
   const ack = stage >= 3;
   const secret = stage >= 4 ? "va_secret_7f3a91c4e8b2d0a6f15c" : null;
 
@@ -500,7 +500,7 @@ export function InteractiveShowcase() {
                           </motion.div>
                           <motion.div {...enter(0.3)}>
                             <label className="text-[11px] text-[#94A3B8]" htmlFor="demo-redirect">Redirect URI</label>
-                            <input id="demo-redirect" readOnly value={redirectUri} placeholder="http://localhost:3000/callback" className="mt-1 w-full rounded-lg border border-[#1E2838] bg-[#080c14] px-3 py-2.5 font-mono text-[11px] text-white outline-none placeholder:text-[#94A3B8]" />
+                            <input id="demo-redirect" readOnly value={redirectUri} placeholder="https://app.example.com/callback" className="mt-1 w-full rounded-lg border border-[#1E2838] bg-[#080c14] px-3 py-2.5 font-mono text-[11px] text-white outline-none placeholder:text-[#94A3B8]" />
                           </motion.div>
                           <motion.label {...enter(0.45)} className="flex items-start gap-2 text-[11px] leading-5 text-[#94A3B8]">
                             <input type="checkbox" readOnly checked={ack} className="mt-1 accent-[#F07A26]" />
