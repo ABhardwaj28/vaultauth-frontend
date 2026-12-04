@@ -24,6 +24,8 @@ interface ErrorLayoutProps {
     onClick?: () => void;
   };
   extraContent?: React.ReactNode;
+  /** Render without auth/router-dependent chrome (used by the crash boundary). */
+  standalone?: boolean;
 }
 
 export function ErrorLayout({
@@ -36,6 +38,7 @@ export function ErrorLayout({
   primaryAction = { label: "Return to Dashboard", href: "/dashboard" },
   secondaryAction,
   extraContent,
+  standalone = false,
 }: ErrorLayoutProps) {
   const [isOpen, setIsOpen] = useState(false);
   const currentTime = timestamp || new Date().toISOString();
@@ -51,7 +54,17 @@ export function ErrorLayout({
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,hsl(var(--primary)/0.035),transparent_70%)] pointer-events-none" />
       </div>
 
-      <TopBar />
+      {standalone ? (
+        <div className="w-full border-b border-border/80 bg-card/80 px-4 py-3 flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <AlertTriangle className="h-4 w-4" />
+          </span>
+          <span className="font-semibold text-sm tracking-tight text-foreground">VaultAuth SSO</span>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-primary">Error</span>
+        </div>
+      ) : (
+        <TopBar />
+      )}
 
       <main className="flex-1 flex items-center justify-center p-4 sm:p-6 md:p-8 relative">
         <div className="relative overflow-hidden w-full max-w-md rounded-xl border border-border/80 bg-card p-6 sm:p-7 shadow-[0_4px_20px_rgba(15,23,42,0.05)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] space-y-5 transition-all">
@@ -120,7 +133,11 @@ export function ErrorLayout({
             <div className="space-y-2 pt-1">
               {primaryAction.href ? (
                 <Button asChild className="w-full h-10 font-semibold rounded-lg shadow-xs">
-                  <Link to={primaryAction.href}>{primaryAction.label}</Link>
+                  {standalone ? (
+                    <a href={primaryAction.href}>{primaryAction.label}</a>
+                  ) : (
+                    <Link to={primaryAction.href}>{primaryAction.label}</Link>
+                  )}
                 </Button>
               ) : (
                 <Button onClick={primaryAction.onClick} className="w-full h-10 font-semibold rounded-lg shadow-xs">
@@ -131,7 +148,11 @@ export function ErrorLayout({
               {secondaryAction && (
                 secondaryAction.href ? (
                   <Button asChild variant="outline" className="w-full h-9 rounded-lg text-xs font-medium">
-                    <Link to={secondaryAction.href}>{secondaryAction.label}</Link>
+                    {standalone ? (
+                      <a href={secondaryAction.href}>{secondaryAction.label}</a>
+                    ) : (
+                      <Link to={secondaryAction.href}>{secondaryAction.label}</Link>
+                    )}
                   </Button>
                 ) : (
                   <Button onClick={secondaryAction.onClick} variant="outline" className="w-full h-9 rounded-lg text-xs font-medium">
@@ -148,13 +169,17 @@ export function ErrorLayout({
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>© 2026 VaultAuth SSO • Enterprise Identity Gateway</span>
           <div className="flex items-center space-x-3 text-[11px]">
-            <Link to="/privacy" className="hover:text-foreground hover:underline transition-colors">
-              Privacy Policy
-            </Link>
+            {standalone ? (
+              <a href="/privacy" className="hover:text-foreground hover:underline transition-colors">Privacy Policy</a>
+            ) : (
+              <Link to="/privacy" className="hover:text-foreground hover:underline transition-colors">Privacy Policy</Link>
+            )}
             <span className="text-border">•</span>
-            <Link to="/terms" className="hover:text-foreground hover:underline transition-colors">
-              Terms of Service
-            </Link>
+            {standalone ? (
+              <a href="/terms" className="hover:text-foreground hover:underline transition-colors">Terms of Service</a>
+            ) : (
+              <Link to="/terms" className="hover:text-foreground hover:underline transition-colors">Terms of Service</Link>
+            )}
             <span className="text-border">•</span>
             <span>Zero-Trust Architecture</span>
           </div>

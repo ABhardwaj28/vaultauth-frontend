@@ -54,8 +54,7 @@ function AppRoutes() {
   }
 
   return (
-    <BrowserRouter>
-      <Routes>
+    <Routes>
         {/* Public landing page */}
         <Route path="/" element={<LandingPage />} />
 
@@ -96,20 +95,23 @@ function AppRoutes() {
         <Route path="/terms" element={<PolicyUnavailablePage />} />
 
         {/* 404 Catch-All */}
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </BrowserRouter>
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   );
 }
 
 export default function App() {
   return (
     <ErrorBoundary>
-      <AuthProvider>
-        <ThemeProvider>
-          <AppRoutes />
-        </ThemeProvider>
-      </AuthProvider>
+      {/* Router must wrap every screen that renders a Link — including the
+          service-unavailable page and the error boundary fallback. */}
+      <BrowserRouter>
+        <AuthProvider>
+          <ThemeProvider>
+            <AppRoutes />
+          </ThemeProvider>
+        </AuthProvider>
+      </BrowserRouter>
     </ErrorBoundary>
   );
 }

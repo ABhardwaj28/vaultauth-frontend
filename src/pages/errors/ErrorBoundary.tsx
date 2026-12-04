@@ -43,6 +43,7 @@ export class ErrorBoundary extends Component<Props, State> {
             label: "Return to Home",
             href: "/",
           }}
+          standalone
         />
       );
     }
